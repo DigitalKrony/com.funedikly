@@ -1,22 +1,23 @@
 [class*='ratio-'] {
-    overflow: hidden;
-    position: relative;
+  overflow: hidden;
+  position: relative;
 }
 
 .ratio {
-    &-19-9 {
-        &,
-        & img {
-            position: absolute;
-            z-index: 0;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
+  &-19-9 {
 
-            &:before {
-                content: '';
-                padding-bottom: 44%;
-            }
-        }
+    &,
+    #{&} img {
+      position: absolute;
+      z-index: 0;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+
+      &:after {
+        content: '';
+        padding-bottom: 44%;
+      }
     }
+  }
 }
