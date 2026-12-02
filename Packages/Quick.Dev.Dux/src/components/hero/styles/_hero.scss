@@ -48,11 +48,13 @@ $reflow-hero-content: $bp-md !default;
     &:after {
       content: '';
       display: block;
-      padding-bottom: 50dvh;
     }
 
-
     &:not([class*='ratio-']) {
+      &:after {
+        padding-bottom: 50dvh;
+      }
+
       & img {
         width: 100%;
         max-width: 100%;
