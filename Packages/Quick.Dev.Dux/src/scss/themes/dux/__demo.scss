@@ -138,24 +138,23 @@ mark {
 }
 
 .call-to-action {
-
   i,
   span {
-    display: inline-block;
-    position: relative;
-    left: 0;
-    right: 0;
-    transition: 200ms ease-in-out;
+    // display: inline-block;
+    // position: relative;
+    // left: 0;
+    // right: 0;
+    // transition: 200ms ease-in-out;
   }
 
   &:hover {
-    i {
-      right: -8px;
-    }
+    // i {
+    //   right: -8px;
+    // }
 
-    span {
-      left: -8px;
-    }
+    // span {
+    //   left: -8px;
+    // }
   }
 }
 

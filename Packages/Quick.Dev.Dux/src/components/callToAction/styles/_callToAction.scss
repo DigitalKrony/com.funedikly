@@ -17,19 +17,17 @@ $cta-speed: 200ms !default;
     transition: $cta-speed ease-in-out;
   }
 
-  &__string {
-    #{$start}: 0;
-  }
-
+  &__string,
   &__glyph {
     #{$start}: 0;
   }
 
   &__glyph+&__string,
   &__string+&__glyph {
-    #{$start}: 0;
+    #{$start}: auto;
     #{$end}: 0;
   }
+
 
   &--motion#{&}:hover &__string,
   &--motion#{&}:hover &__glyph {
@@ -38,10 +36,9 @@ $cta-speed: 200ms !default;
 
   &--motion#{&}:hover &__string+&__glyph,
   &--motion#{&}:hover &__glyph+&__string {
-    #{$start}: 0;
+    #{$start}: auto;
     #{$end}: -$cta-distance;
   }
-
 
   &--motion-revelio#{&} &__string {
     #{$start}: $cta-distance;
@@ -53,13 +50,11 @@ $cta-speed: 200ms !default;
 
   &--motion-revelio &__string+&__glyph {
     opacity: 0;
-    #{$start}: 0;
     #{$end}: $cta-distance;
   }
 
   &--motion-revelio#{&}:hover &__string+&__glyph {
     opacity: 1;
-    #{$start}: 0;
     #{$end}: -$cta-distance;
   }
 }
