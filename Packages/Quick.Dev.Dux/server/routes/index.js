@@ -42,15 +42,14 @@ router.get("/:dir*?", function (req, res, next) {
     let pageData = JSON.parse(
       fs.readFileSync(
         path.resolve(
-          `./src/${pageView}/data/${
-            pageViewParts[pageViewParts.length - 1]
+          `./src/${pageView}/data/${pageViewParts[pageViewParts.length - 1]
           }.json`
         )
       )
     );
 
     let config = {
-      theme: qsp.css.theme || "mwf",
+      theme: qsp.css.theme || "dux",
       region: qsp.css.region || "west-europe",
       title: pageData.title,
       qsp: qsp,
@@ -67,7 +66,7 @@ router.get("/:dir*?", function (req, res, next) {
     );
 
     let config = {
-      theme: qsp.css.theme || "mwf",
+      theme: qsp.css.theme || "dux",
       region: qsp.css.region || "west-europe",
       title: pageData.title,
       qsp: qsp,

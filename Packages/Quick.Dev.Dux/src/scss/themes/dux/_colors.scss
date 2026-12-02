@@ -1,0 +1,12 @@
+// Colors
+@each $key, $val in $fluent-pallet {
+  .dux-bg-#{$key} {
+    background-color: $val !important;
+  }
+}
+
+@each $key, $val in $fluent-pallet {
+  .dux-text-#{$key} {
+    color: $val !important;
+  }
+}

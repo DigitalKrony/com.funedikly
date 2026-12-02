@@ -2,17 +2,17 @@
 
 <span class="border"></span>
 <span class="border-top"></span>
-<span class="border-right"></span>
+<span class="border-end"></span>
 <span class="border-bottom"></span>
-<span class="border-left"></span>
+<span class="border-start"></span>
 
 <hr>
 
 <span class="border-0"></span>
 <span class="border-top-0"></span>
-<span class="border-right-0"></span>
+<span class="border-end-0"></span>
 <span class="border-bottom-0"></span>
-<span class="border-left-0"></span>
+<span class="border-start-0"></span>
 
 <hr>
 
@@ -30,9 +30,9 @@
 
 <img src="..." alt="..." class="rounded">
 <img src="..." alt="..." class="rounded-top">
-<img src="..." alt="..." class="rounded-right">
+<img src="..." alt="..." class="rounded-end">
 <img src="..." alt="..." class="rounded-bottom">
-<img src="..." alt="..." class="rounded-left">
+<img src="..." alt="..." class="rounded-start">
 <img src="..." alt="..." class="rounded-circle">
 <img src="..." alt="..." class="rounded-0">
 
@@ -45,17 +45,15 @@
 <hr>
 
 <div class="bg-info clearfix">
-  <button type="button" class="btn btn-secondary float-left">Example Button floated left</button>
-  <button type="button" class="btn btn-secondary float-right">Example Button floated right</button>
+  <button type="button" class="btn btn-secondary float-start">Example Button floated start</button>
+  <button type="button" class="btn btn-secondary float-end">Example Button floated end</button>
 </div>
 
 <hr>
 
 ## Close Icon
 
-<button type="button" class="close" aria-label="Close">
-  <span aria-hidden="true">&times;</span>
-</button>
+<button type="button" class="btn-close" aria-label="Close"></button>
 
 <hr>
 
@@ -70,10 +68,10 @@
 <p class="text-light bg-dark">.text-light</p>
 <p class="text-dark">.text-dark</p>
 <p class="text-body">.text-body</p>
-<p class="text-muted">.text-muted</p>
+<p class="text-secondary">.text-secondary</p>
 <p class="text-white bg-dark">.text-white</p>
-<p class="text-black-50">.text-black-50</p>
-<p class="text-white-50 bg-dark">.text-white-50</p>
+<p class="text-black text-opacity-50">.text-black .text-opacity-50</p>
+<p class="text-white text-opacity-50 bg-dark">.text-white .text-opacity-50</p>
 
 <hr>
 
@@ -85,7 +83,7 @@
 <p><a href="#" class="text-info">Info link</a></p>
 <p><a href="#" class="text-light bg-dark">Light link</a></p>
 <p><a href="#" class="text-dark">Dark link</a></p>
-<p><a href="#" class="text-muted">Muted link</a></p>
+<p><a href="#" class="text-secondary">Secondary link</a></p>
 <p><a href="#" class="text-white bg-dark">White link</a></p>
 
 <hr>
@@ -103,14 +101,14 @@
 
 <hr>
 
-<div class="p-3 mb-2 bg-gradient-primary text-white">.bg-gradient-primary</div>
-<div class="p-3 mb-2 bg-gradient-secondary text-white">.bg-gradient-secondary</div>
-<div class="p-3 mb-2 bg-gradient-success text-white">.bg-gradient-success</div>
-<div class="p-3 mb-2 bg-gradient-danger text-white">.bg-gradient-danger</div>
-<div class="p-3 mb-2 bg-gradient-warning text-dark">.bg-gradient-warning</div>
-<div class="p-3 mb-2 bg-gradient-info text-white">.bg-gradient-info</div>
-<div class="p-3 mb-2 bg-gradient-light text-dark">.bg-gradient-light</div>
-<div class="p-3 mb-2 bg-gradient-dark text-white">.bg-gradient-dark</div>
+<div class="p-3 mb-2 bg-primary bg-gradient text-white">.bg-primary .bg-gradient</div>
+<div class="p-3 mb-2 bg-secondary bg-gradient text-white">.bg-secondary .bg-gradient</div>
+<div class="p-3 mb-2 bg-success bg-gradient text-white">.bg-success .bg-gradient</div>
+<div class="p-3 mb-2 bg-danger bg-gradient text-white">.bg-danger .bg-gradient</div>
+<div class="p-3 mb-2 bg-warning bg-gradient text-dark">.bg-warning .bg-gradient</div>
+<div class="p-3 mb-2 bg-info bg-gradient text-white">.bg-info .bg-gradient</div>
+<div class="p-3 mb-2 bg-light bg-gradient text-dark">.bg-light .bg-gradient</div>
+<div class="p-3 mb-2 bg-dark bg-gradient text-white">.bg-dark .bg-gradient</div>
 
 <hr>
 
@@ -139,30 +137,30 @@
 
 ## Embed
 
-<div class="embed-responsive embed-responsive-16by9">
-  <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/zpOULjyy-n8?rel=0" allowfullscreen></iframe>
+<div class="ratio ratio-16x9">
+  <iframe src="https://www.youtube.com/embed/zpOULjyy-n8?rel=0" allowfullscreen></iframe>
 </div>
 
 <hr>
 
 <!-- 21:9 aspect ratio -->
-<div class="embed-responsive embed-responsive-21by9">
-  <iframe class="embed-responsive-item" src="..."></iframe>
+<div class="ratio ratio-21x9">
+  <iframe src="..."></iframe>
 </div>
 
 <!-- 16:9 aspect ratio -->
-<div class="embed-responsive embed-responsive-16by9">
-  <iframe class="embed-responsive-item" src="..."></iframe>
+<div class="ratio ratio-16x9">
+  <iframe src="..."></iframe>
 </div>
 
 <!-- 4:3 aspect ratio -->
-<div class="embed-responsive embed-responsive-4by3">
-  <iframe class="embed-responsive-item" src="..."></iframe>
+<div class="ratio ratio-4x3">
+  <iframe src="..."></iframe>
 </div>
 
 <!-- 1:1 aspect ratio -->
-<div class="embed-responsive embed-responsive-1by1">
-  <iframe class="embed-responsive-item" src="..."></iframe>
+<div class="ratio ratio-1x1">
+  <iframe src="..."></iframe>
 </div>
 
 <hr>
@@ -257,7 +255,7 @@
 </div>
 
 <div class="d-flex bd-highlight mb-3">
-  <div class="mr-auto p-2 bd-highlight">Flex item</div>
+  <div class="me-auto p-2 bd-highlight">Flex item</div>
   <div class="p-2 bd-highlight">Flex item</div>
   <div class="p-2 bd-highlight">Flex item</div>
 </div>
@@ -265,7 +263,7 @@
 <div class="d-flex bd-highlight mb-3">
   <div class="p-2 bd-highlight">Flex item</div>
   <div class="p-2 bd-highlight">Flex item</div>
-  <div class="ml-auto p-2 bd-highlight">Flex item</div>
+  <div class="ms-auto p-2 bd-highlight">Flex item</div>
 </div>
 
 <hr>
@@ -318,16 +316,17 @@
 
 ## Float
 
-<div class="float-left">Float left on all viewport sizes</div><br>
-<div class="float-right">Float right on all viewport sizes</div><br>
+<div class="float-start">Float start on all viewport sizes</div><br>
+<div class="float-end">Float end on all viewport sizes</div><br>
 <div class="float-none">Don't float on all viewport sizes</div>
 
 <hr>
 
-<div class="float-sm-left">Float left on viewports sized SM (small) or wider</div><br>
-<div class="float-md-left">Float left on viewports sized MD (medium) or wider</div><br>
-<div class="float-lg-left">Float left on viewports sized LG (large) or wider</div><br>
-<div class="float-xl-left">Float left on viewports sized XL (extra-large) or wider</div><br>
+<div class="float-sm-start">Float start on viewports sized SM (small) or wider</div><br>
+<div class="float-md-start">Float start on viewports sized MD (medium) or wider</div><br>
+<div class="float-lg-start">Float start on viewports sized LG (large) or wider</div><br>
+<div class="float-xl-start">Float start on viewports sized XL (extra-large) or wider</div><br>
+<div class="float-xxl-start">Float start on viewports sized XXL (extra extra-large) or wider</div><br>
 
 <hr>
 
@@ -351,7 +350,7 @@
 
 ## Screen readers
 
-<a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+<a class="visually-hidden visually-hidden-focusable" href="#content">Skip to main content</a>
 
 <hr>
 
@@ -396,18 +395,19 @@
 
 ## Text
 
-<p class="text-justify">Ambitioni dedisse scripsisse iudicaretur. Cras mattis iudicium purus sit amet fermentum. Donec sed odio operae, eu vulputate felis rhoncus. Praeterea iter est quasdam res quas ex communi. At nos hinc posthac, sitientis piros Afros. Petierunt uti sibi concilium totius Galliae in diem certam indicere. Cras mattis iudicium purus sit amet fermentum.</p>
+<p>Ambitioni dedisse scripsisse iudicaretur. Cras mattis iudicium purus sit amet fermentum. Donec sed odio operae, eu vulputate felis rhoncus. Praeterea iter est quasdam res quas ex communi. At nos hinc posthac, sitientis piros Afros. Petierunt uti sibi concilium totius Galliae in diem certam indicere. Cras mattis iudicium purus sit amet fermentum.</p>
 
 <hr>
 
-<p class="text-left">Left aligned text on all viewport sizes.</p>
+<p class="text-start">Start aligned text on all viewport sizes.</p>
 <p class="text-center">Center aligned text on all viewport sizes.</p>
-<p class="text-right">Right aligned text on all viewport sizes.</p>
+<p class="text-end">End aligned text on all viewport sizes.</p>
 
-<p class="text-sm-left">Left aligned text on viewports sized SM (small) or wider.</p>
-<p class="text-md-left">Left aligned text on viewports sized MD (medium) or wider.</p>
-<p class="text-lg-left">Left aligned text on viewports sized LG (large) or wider.</p>
-<p class="text-xl-left">Left aligned text on viewports sized XL (extra-large) or wider.</p>
+<p class="text-sm-start">Start aligned text on viewports sized SM (small) or wider.</p>
+<p class="text-md-start">Start aligned text on viewports sized MD (medium) or wider.</p>
+<p class="text-lg-start">Start aligned text on viewports sized LG (large) or wider.</p>
+<p class="text-xl-start">Start aligned text on viewports sized XL (extra-large) or wider.</p>
+<p class="text-xxl-start">Start aligned text on viewports sized XXL (extra extra-large) or wider.</p>
 
 <hr>
 
@@ -437,14 +437,14 @@
 
 <hr>
 
-<p class="font-weight-bold">Bold text.</p>
-<p class="font-weight-normal">Normal weight text.</p>
-<p class="font-weight-light">Light weight text.</p>
-<p class="font-italic">Italic text.</p>
+<p class="fw-bold">Bold text.</p>
+<p class="fw-normal">Normal weight text.</p>
+<p class="fw-light">Light weight text.</p>
+<p class="fst-italic">Italic text.</p>
 
 <hr>
 
-<p class="text-monospace">This is in monospace</p>
+<p class="font-monospace">This is in monospace</p>
 
 <hr>
 

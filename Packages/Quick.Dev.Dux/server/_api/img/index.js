@@ -20,6 +20,7 @@ const cleanString = (string) => {
 };
 
 const colors = placeholdit.colors;
+const pendingImages = new Map();
 
 const checkForColorString = (value) => {
     for (var color in colors) {
@@ -32,29 +33,29 @@ const checkForColorString = (value) => {
 };
 
 router.get('/img', (req, res, next) => {
-    res.header('Content-Type','image/png');
+    res.header('Content-Type','image/jpeg');
 
     let query = url.parse(req.url, true).query;
-    let config = Object.assign(defaults, query);
+    let config = Object.assign({}, defaults, query);
+
+    config.w = Number(config.w);
+    config.h = Number(config.h);
+    if (!Number.isSafeInteger(config.w) || config.w <= 0 || !Number.isSafeInteger(config.h) || config.h <= 0) {
+        const error = new Error('Image width and height must be positive integers');
+        error.status = 400;
+        return next(error);
+    }
 
     if (!!config.background) {
         let backgroundValue = checkForColorString(config.background);
 
-        if (!backgroundValue && config.background[0] !== '#') {
-            config.background = `#${config.background}`;
-        } else {
-            config.background = backgroundValue;
-        }
+        config.background = backgroundValue || (config.background[0] === '#' ? config.background : `#${config.background}`);
     }
 
     if (!!config.foreground) {
         let foregroundValue = checkForColorString(config.foreground);
 
-        if (!foregroundValue && config.foreground[0] !== '#') {
-            config.foreground = `#${config.foreground}`;
-        } else {
-            config.foreground = foregroundValue;
-        }
+        config.foreground = foregroundValue || (config.foreground[0] === '#' ? config.foreground : `#${config.foreground}`);
     }
 
     config.name = `${config.w}x${config.h}`;
@@ -66,21 +67,25 @@ router.get('/img', (req, res, next) => {
         config.name += `-${cleanString(config.string)}`;
     }
 
-    config.name += '.jpeg';
+    config.name += '-colors-v1.jpeg';
 
     let filePathAndName = `${process.cwd()}/${config.saveTo}/${config.name}`;
 
-    if (fs.existsSync(filePathAndName)) {
+    if (!pendingImages.has(filePathAndName) && fs.existsSync(filePathAndName)) {
         res.sendFile(filePathAndName);
     } else {
-        let newImage = placeholdit.render(config);
-
-        let renderImg = () => {
-            res.sendFile(filePathAndName);
-            newImage.removeListener('complete', renderImg);
+        if (!pendingImages.has(filePathAndName)) {
+            const rendering = placeholdit.render(config);
+            pendingImages.set(filePathAndName, rendering);
+            rendering.then(
+                () => pendingImages.delete(filePathAndName),
+                () => pendingImages.delete(filePathAndName)
+            );
         }
 
-        newImage.on('complete', renderImg);
+        pendingImages.get(filePathAndName).then(() => {
+            res.sendFile(filePathAndName);
+        }, next);
     }
 });
 

@@ -1,77 +1,74 @@
 .banner {
+  display: flex;
+  -ms-flex: 0 1 auto; // sass-lint:disable-line no-vendor-prefixes
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+
+  * {
+    z-index: 1;
+  }
+
+  &__content {
     display: flex;
     -ms-flex: 0 1 auto; // sass-lint:disable-line no-vendor-prefixes
     flex-direction: column;
     align-items: center;
     position: relative;
+  }
 
-    * {
-        z-index: 1;
-    }
+  &__media {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 0;
 
-    &__content {
-        display: flex;
-        -ms-flex: 0 1 auto; // sass-lint:disable-line no-vendor-prefixes
-        flex-direction: column;
-        align-items: center;
-        position: relative;
-    }
+    overflow: hidden;
+  }
 
-    &__media {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        z-index: 0;
+  &__media img,
+  &__media video {
+    width: 100%;
+    max-width: 100%;
 
-        overflow: hidden;
-    }
+    position: relative;
+    top: 50%;
 
-    &__media img, &__media video {
-        width: 100%;
-        max-width: 100%;
+    transform: translate(0, -50%);
+  }
 
-        position: relative;
-        top: 50%;
-        
-        transform: translate(0, -50%);
-    }
+  &--align-left,
+  &--align-left &__content {
+    align-items: flex-start;
+  }
 
-    &--align-left, &--align-left &__content {
-        align-items: flex-start;
-    }
+  &--align-right,
+  &--align-right &__content {
+    align-items: flex-end;
+  }
 
-    &--align-right, &--align-right &__content {
-        align-items: flex-end;
-    }
+  &--horizontal {
+    flex-direction: row;
+    align-items: center;
+  }
 
-    &--horizontal {
-        flex-direction: row;
-        align-items: center;
-    }
+  &--horizontal &__content {
+    flex-grow: 2;
+  }
 
-    &--horizontal &__content {
-        flex-grow: 2;
-    }
+  &--horizontal#{&}--align-right &__thumb {
+    order: 1;
+  }
 
-    &--horizontal#{&}--align-right &__thumb {
-        order: 1;
-    }
+  &--horizontal#{&}--align-right &__action {
+    order: -1;
+  }
 
-    &--horizontal#{&}--align-right &__action {
-        order: -1;
-    }
+  &__heading {}
 
-    &__heading {
+  &__subheading {}
 
-    }
-
-    &__subheading {
-
-    }
-
-    &__action {
-
-    }
+  &__action {}
 }
