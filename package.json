@@ -12,6 +12,7 @@
   },
   "workspaces": [
     "Packages/DFUtilities",
-    "Packages/StaticDB"
+    "Packages/StaticDB",
+    "Packages/Quick.Dev.Dux"
   ]
 }
