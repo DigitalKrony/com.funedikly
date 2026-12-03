@@ -16,7 +16,7 @@ let copyList = [
         "src": "./node_modules/font-awesome/fonts/*.*",
         "dest": "./.tmp/fonts/"
     }, {
-        "src": "./node_modules/popper.js/dist/umd/popper.min.js",
+        "src": "./node_modules/@popperjs/core/dist/umd/popper.min.js",
         "dest": "./.tmp/scripts/"
     }
 ];

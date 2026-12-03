@@ -12,7 +12,10 @@ var http = require("http");
  * Get port from environment and store in Express.
  */
 
-var port = normalizePort(process.env.PORT || "3002");
+// Keep the Express port well away from browser-sync's port-fallback scan
+// (3000, 3001, 3002, ...). If it ever lands on the proxy target, browser-sync
+// proxies itself in an infinite loop and every request hangs.
+var port = normalizePort(process.env.PORT || "4002");
 app.set("port", port);
 
 /**

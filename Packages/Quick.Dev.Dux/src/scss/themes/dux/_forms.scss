@@ -58,6 +58,7 @@ label {
   -moz-user-select: none;
   -khtml-user-select: none;
   -ms-user-select: none;
+
   &:before,
   &:after {
     content: '';
@@ -74,7 +75,7 @@ label {
 input[type='checkbox'] {
   @extend %hide-radio-checkbox;
 
-  + label {
+  +label {
     @extend %base-radio-checkbox-label;
 
     &:before,
@@ -99,7 +100,7 @@ input[type='checkbox'] {
   }
 
   &:not(:checked) {
-    + label {
+    +label {
       &:before {
         width: 0;
         height: 0;
@@ -116,30 +117,31 @@ input[type='checkbox'] {
   }
 
   &:checked {
-    + label:before {
+    +label:before {
       top: 0;
       width: 8px;
       height: 16px;
       border-color: transparent white white transparent;
     }
-    + label:after {
+
+    +label:after {
       border-color: $blue;
       background-color: $blue;
       z-index: 0;
     }
   }
 
-  &:hover + label:after {
+  &:hover+label:after {
     border-color: rgba($black-base, 0.6);
   }
 
-  &:focus + label:after {
+  &:focus+label:after {
     border-style: dashed;
     border-color: $black-base;
   }
 
   &:indeterminate {
-    + label:before {
+    +label:before {
       left: -5px;
       top: 5px;
       width: 10px;
@@ -149,40 +151,47 @@ input[type='checkbox'] {
       -webkit-backface-visibility: hidden;
       transform-origin: (100% 100%);
     }
-    + label:after {
+
+    +label:after {
       border-color: $blue;
     }
   }
 
   &:disabled {
-    + label {
+    +label {
       cursor: not-allowed !important;
     }
+
     &:not(:checked) {
-      + label:before {
+      +label:before {
         background-color: transparent;
         border-color: $grey;
       }
-      + label:after {
+
+      +label:after {
         border-color: transparent;
         background-color: $grey;
       }
     }
+
     &:checked {
-      + label:before {
+      +label:before {
         background-color: transparent;
       }
-      + label:after {
+
+      +label:after {
         background-color: $grey;
         border-color: $grey;
       }
     }
+
     &:indeterminate {
-      + label:after {
+      +label:after {
         border-color: $grey;
         background-color: transparent;
       }
-      + label:before {
+
+      +label:before {
         border-color: $grey;
       }
     }
@@ -193,7 +202,7 @@ input[type='checkbox'] {
 input[type='radio'] {
   @extend %hide-radio-checkbox;
 
-  + label {
+  +label {
     @extend %base-radio-checkbox-label;
 
     &:before,
@@ -212,18 +221,18 @@ input[type='radio'] {
   }
 
   &:checked {
-    + label:after {
+    +label:after {
       background-color: black;
       transform: (scale(0.5));
     }
 
-    &:disabled + label:after {
+    &:disabled+label:after {
       background-color: $grey;
     }
   }
 
   &:disabled {
-    + label {
+    +label {
       cursor: not-allowed;
 
       &:before {
@@ -233,7 +242,7 @@ input[type='radio'] {
   }
 
   /*Border-color*/
-  &.with-gap-blue:checked + label:before {
+  &.with-gap-blue:checked+label:before {
     border-color: $blue !important;
   }
 }

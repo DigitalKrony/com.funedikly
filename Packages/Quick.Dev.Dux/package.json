@@ -4,11 +4,10 @@
   "private": true,
   "themeCookieName": "cssTheme",
   "scripts": {
-    "build": "",
-    "start:watch": "browser-sync start --config bs-config.js",
-    "start:server": "nodemon ./server",
-    "start": "npm-run-all --parallel start:*",
-    "postinstall": "node dev.server.setup.js"
+    "postinstall": "node dev.server.setup.js",
+    "dev:watch": "browser-sync start --config bs-config.js",
+    "dev:server": "nodemon --ignore .tmp ./server",
+    "start:dev": "npm-run-all --parallel dev:*"
   },
   "dependencies": {
     "@babel/preset-env": "^7.28.5",
@@ -34,7 +33,6 @@
     "morgan": "~1.10.0",
     "nodemon": "^3.1.10",
     "npm-run-all": "^4.1.5",
-    "popper.js": "^1.12.0",
     "sass": "~1.22.1",
     "sass-embedded": "^1.93.3",
     "save": "^2.3.2",
@@ -47,6 +45,6 @@
   },
   "devDependencies": {
     "@types/three": "^0.181.0",
-    "pureimage": "^0.1.6"
+    "pureimage": "^0.5.0"
   }
 }

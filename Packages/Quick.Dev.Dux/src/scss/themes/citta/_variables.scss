@@ -27,42 +27,42 @@ $gray-900: #212529;
 $black: #222;
 
 $grays: (
-    100: $gray-100,
-    200: $gray-200,
-    300: $gray-300,
-    400: $gray-400,
-    500: $gray-500,
-    600: $gray-600,
-    700: $gray-700,
-    800: $gray-800,
-    900: $gray-900
+  100: $gray-100,
+  200: $gray-200,
+  300: $gray-300,
+  400: $gray-400,
+  500: $gray-500,
+  600: $gray-600,
+  700: $gray-700,
+  800: $gray-800,
+  900: $gray-900
 );
 
 $theme-colors: (
-    primary: #afaa97,
-    secondary: #dbd9d0,
-    success: $green,
-    info: $orange,
-    warning: $yellow,
-    danger: $red,
-    light: $white,
-    dark: $black
+  primary: #afaa97,
+  secondary: #dbd9d0,
+  success: $green,
+  info: $orange,
+  warning: $yellow,
+  danger: $red,
+  light: $white,
+  dark: $black
 );
 
 $colors: (
-    blue: $blue,
-    indigo: $indigo,
-    purple: $purple,
-    pink: $pink,
-    red: $red,
-    orange: $orange,
-    yellow: $yellow,
-    green: $green,
-    teal: $teal,
-    cyan: $cyan,
-    white: $white,
-    gray: $gray-600,
-    gray-dark: $gray-800
+  blue: $blue,
+  indigo: $indigo,
+  purple: $purple,
+  pink: $pink,
+  red: $red,
+  orange: $orange,
+  yellow: $yellow,
+  green: $green,
+  teal: $teal,
+  cyan: $cyan,
+  white: $white,
+  gray: $gray-600,
+  gray-dark: $gray-800
 );
 
 $theme-color-interval: 10%;
@@ -70,19 +70,19 @@ $theme-color-interval: 10%;
 // Spacing
 $spacer: 1.5rem;
 $spacers: (
-    0: 0,
-    1: ($spacer * 0.25),
-    2: ($spacer * 0.5),
-    3: $spacer,
-    4: ($spacer * 1.5),
-    5: ($spacer * 3)
+  0: 0,
+  1: ($spacer * 0.25),
+  2: ($spacer * 0.5),
+  3: $spacer,
+  4: ($spacer * 1.5),
+  5: ($spacer * 3)
 );
 
 $sizes: (
-    25: 25%,
-    50: 50%,
-    75: 75%,
-    100: 100%
+  25: 25%,
+  50: 50%,
+  75: 75%,
+  100: 100%
 );
 
 
@@ -109,18 +109,18 @@ $link-hover-decoration: underline;
 
 // Grid
 $grid-breakpoints: (
-    xs: 0,
-    sm: 392px,
-    md: 751px,
-    lg: 1025px,
-    xl: 1261px
+  xs: 0,
+  sm: 392px,
+  md: 751px,
+  lg: 1025px,
+  xl: 1261px
 );
 
 $container-max-widths: (
-    sm: 540px,
-    md: 720px,
-    lg: 960px,
-    xl: 1140px
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px
 );
 
 $grid-columns: 12;
@@ -167,10 +167,18 @@ $headings-font-weight: bold;
 $headings-line-height: 1.25;
 $headings-color: inherit;
 
-$display1-size: ($h1-font-size * $line-height-base);
-$display2-size: ($h2-font-size * $line-height-base);
-$display3-size: ($h3-font-size * $line-height-base);
-$display4-size: ($h4-font-size * $line-height-base);
+$display1-size: (
+  $h1-font-size * $line-height-base
+);
+$display2-size: (
+  $h2-font-size * $line-height-base
+);
+$display3-size: (
+  $h3-font-size * $line-height-base
+);
+$display4-size: (
+  $h4-font-size * $line-height-base
+);
 
 $display1-weight: 300;
 $display2-weight: 300;
@@ -185,7 +193,9 @@ $lead-font-weight: 300;
 $small-font-size: 70%;
 $text-muted: rgba($black, .7);
 $blockquote-small-color: $gray-600;
-$blockquote-font-size: ($font-size-base * 1.25);
+$blockquote-font-size: (
+  $font-size-base * 1.25
+);
 $hr-border-color: theme-color('dark');
 $hr-border-width: .16rem;
 $mark-padding: .2rem;
@@ -235,7 +245,9 @@ $input-focus-box-shadow: $input-box-shadow, $btn-focus-box-shadow;
 $input-focus-color: $input-color;
 $input-placeholder-color: $gray-600;
 $input-height-border: $input-btn-border-width * 2;
-$input-height-inner: ($font-size-base * $input-btn-line-height) + ($btn-padding-y * 2);
+$input-height-inner: (
+  $font-size-base * $input-btn-line-height) + ($btn-padding-y * 2
+);
 $input-height: calc(#{$input-height-inner} + #{$input-height-border});
 // $input-height-inner-sm: ($font-size-sm * $input-btn-line-height-sm) + ($input-btn-padding-y-sm * 2);
 $input-height-sm: calc(#{$input-height-inner-sm} + #{$input-height-border});
@@ -355,7 +367,9 @@ $nav-pills-link-active-bg: $component-active-bg;
 
 
 // Navbar
-$navbar-padding-y: ($spacer / 2);
+$navbar-padding-y: (
+  $spacer / 2
+);
 $navbar-padding-x: $spacer;
 $navbar-brand-font-size: $font-size-lg;
 $nav-link-height: $navbar-brand-font-size * $line-height-base;
@@ -443,7 +457,9 @@ $card-inner-border-radius: calc(#{$card-border-radius} - #{$card-border-width});
 $card-cap-bg: rgba($black, 0.03);
 $card-bg: $white;
 $card-img-overlay-padding: 1.25rem;
-$card-deck-margin: ($grid-gutter-width / 2);
+$card-deck-margin: (
+  $grid-gutter-width / 2
+);
 $card-columns-count: 3;
 $card-columns-gap: 1.25rem;
 $card-columns-margin: $card-spacer-y;
@@ -479,7 +495,9 @@ $popover-body-padding-x: 14px;
 $popover-arrow-width: 10px;
 $popover-arrow-height: 5px;
 $popover-arrow-color: $popover-bg;
-$popover-arrow-outer-width: ($popover-arrow-width + 1px);
+$popover-arrow-outer-width: (
+  $popover-arrow-width + 1px
+);
 $popover-arrow-outer-color: fade-in($popover-border-color, 0.05);
 
 
