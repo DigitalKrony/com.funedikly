@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 @mixin spacer($space: margin, $direction: vertical, $size: 0) {
   @if $direction ==vertical {
     #{$space}-top: $size;
@@ -59,13 +61,13 @@ $directions: (
   @each $dir in $directions {
     @for $size from 0 through 12 {
       .#{$type} {
-        &_#{map-get($dir, property)} {
+        &_#{map.get($dir, property)} {
           &_#{$size}x {
-            @include spacer($type, map-get($dir, property), $base * $size);
+            @include spacer($type, map.get($dir, property), $base * $size);
 
             @each $breakpoint in $breakpoints {
-              @media screen and (min-width: map-get($breakpoint, value)) {
-                &-#{map-get($breakpoint, identifier)} {
+              @media screen and (min-width: map.get($breakpoint, value)) {
+                &-#{map.get($breakpoint, identifier)} {
                   @include spacer($type, map-get($dir, property), $base * $size);
                 }
               }

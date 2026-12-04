@@ -66,15 +66,15 @@
   font-weight: bold;
   letter-spacing: .3em;
   line-height: 1;
-  @include button-size($btn-padding-y, $btn-padding-x, $font-size-sm - .1rem, $btn-line-height, $btn-border-radius);
+  @include button-size($btn-padding-y, $btn-padding-x, $font-size-sm - .1rem, $btn-border-radius);
 }
 
 .btn-lg {
-  @include button-size($btn-padding-y-lg, $btn-padding-x-lg, $font-size-sm, $btn-line-height-lg, $btn-border-radius-lg);
+  @include button-size($btn-padding-y-lg, $btn-padding-x-lg, $font-size-sm, $btn-border-radius-lg);
 }
 
 .btn-sm {
-  @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $font-size-sm - .1rem, $btn-line-height-sm, $btn-border-radius-sm);
+  @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $font-size-sm - .1rem, $btn-border-radius-sm);
 }
 
 .dropdown-menu {

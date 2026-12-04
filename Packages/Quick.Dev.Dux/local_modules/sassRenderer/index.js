@@ -17,12 +17,19 @@ class sassRenderer {
     compile(config = utils.required('config'), next = null) {
         let compiled = '';
         let scssTemplate = jsonToSass.map(config.variables);
+        const workspaceRoot = path.resolve(__dirname, '../../../..');
+        const loadPaths = [process.cwd(), workspaceRoot];
 
         for (let port of config.imports) {
             let lowDashName = port.split(`/`);
             lowDashName.push(`_${lowDashName.pop()}`);
 
-            if (fs.existsSync(path.resolve(`${port}.scss`)) || fs.existsSync(path.resolve(`${lowDashName.join('/')}.scss`))) {
+            const resolvedImport = loadPaths.some((loadPath) =>
+                fs.existsSync(path.resolve(loadPath, `${port}.scss`)) ||
+                fs.existsSync(path.resolve(loadPath, `${lowDashName.join('/')}.scss`))
+            );
+
+            if (resolvedImport) {
                 scssTemplate += `/* ${port} */\n@import '${port}';\n`;
             } else {
                 let errorString = `Error: '${port}' does not exist. Please check your files or component's import string.`;
@@ -32,7 +39,12 @@ class sassRenderer {
         }
 
         try {
-            const theCSS = sass.renderSync({ data: scssTemplate, outputStyle: config.outputStyle });
+            const theCSS = sass.renderSync({
+                data: scssTemplate,
+                outputStyle: config.outputStyle,
+                loadPaths,
+                includePaths: loadPaths,
+            });
             compiled += `/* DUX CSS - Generated on ${new Date().toISOString()} */\n\n`;
             compiled += theCSS.css.toString();
 

@@ -23,7 +23,8 @@
     font-size: 0.9rem;
     border-color: $gray-200;
 
-    @include hover-focus {
+    &:hover,
+    &:focus {
       background: $gray-100;
     }
 
